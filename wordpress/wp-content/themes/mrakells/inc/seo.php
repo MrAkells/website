@@ -158,8 +158,11 @@ function mrakells_share_image(): array {
 
 	$card = mrakells_card_url();
 
+	// Мессенджеры запоминают картинку по адресу, поэтому у новой версии общей карточки адрес тоже новый.
+	$common = get_theme_file_uri( 'images/og.png' ) . '?v=' . substr( (string) md5_file( get_theme_file_path( 'images/og.png' ) ), 0, 10 );
+
 	return array(
-		'url'    => '' !== $card ? $card : get_theme_file_uri( 'images/og.png' ),
+		'url'    => '' !== $card ? $card : $common,
 		'width'  => 1200,
 		'height' => 630,
 		'alt'    => '' !== $card ? mrakells_share_title() : get_bloginfo( 'name' ),

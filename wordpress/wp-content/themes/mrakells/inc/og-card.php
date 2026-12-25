@@ -178,7 +178,7 @@ function mrakells_card_draw( array $data, string $base, string $file ): bool {
 	$left  = 80;
 	$width = 710; // До лица, которое начинается с 834-го пикселя.
 
-	imagefilledrectangle( $image, 0, 120, 820, 500, $bg );
+	imagefilledrectangle( $image, 0, 44, 820, 424, $bg );
 
 	// Пиксельный шрифт чёткий только на размерах, кратных 11. Берётся самый крупный, который помещается.
 	foreach ( array( 77, 66, 55, 44, 33 ) as $size ) {
@@ -193,7 +193,7 @@ function mrakells_card_draw( array $data, string $base, string $file ): bool {
 	$step  = (int) round( $size * 1.2 );
 	$lines = array_slice( $lines, 0, max( 1, intdiv( 240, $step ) ) );
 	$text  = count( $lines ) * $step;
-	$y     = (int) round( 317 - ( 26 + 34 + $text + 26 + 28 ) / 2 ); // 317 — середина лица: блок стоит по его центру.
+	$y     = (int) round( 241 - ( 26 + 34 + $text + 26 + 28 ) / 2 ); // 241 — середина лица: блок стоит по его центру.
 
 	// Адрес страницы.
 	$y += 26;
