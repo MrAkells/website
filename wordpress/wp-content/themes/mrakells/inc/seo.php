@@ -5,7 +5,8 @@
  *
  * hreflang, canonical и карты сайта по языкам — в i18n.php.
  *
- * Картинка превью — миниатюра записи, а если её нет — общая карточка images/og.png (1200×630).
+ * Картинка превью — миниатюра записи, а если её нет — карточка с заголовком страницы (og-card.php).
+ * У главной и там, где своей карточки нет, — общая images/og.png (1200×630).
  * Имя владельца для schema.org — «Имя» и «Фамилия» в профиле администратора.
  */
 
@@ -132,7 +133,7 @@ function mrakells_share_url(): string {
 }
 
 /**
- * Картинка превью: миниатюра записи или общая карточка сайта.
+ * Картинка превью: миниатюра записи, карточка страницы или общая карточка сайта.
  *
  * @return array{url: string, width: int, height: int, alt: string}
  */
@@ -155,11 +156,13 @@ function mrakells_share_image(): array {
 		}
 	}
 
+	$card = mrakells_card_url();
+
 	return array(
-		'url'    => get_theme_file_uri( 'images/og.png' ),
+		'url'    => '' !== $card ? $card : get_theme_file_uri( 'images/og.png' ),
 		'width'  => 1200,
 		'height' => 630,
-		'alt'    => get_bloginfo( 'name' ),
+		'alt'    => '' !== $card ? mrakells_share_title() : get_bloginfo( 'name' ),
 	);
 }
 
